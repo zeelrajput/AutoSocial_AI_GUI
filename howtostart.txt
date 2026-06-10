@@ -46,3 +46,21 @@ Steps:
 ---
 
 === END ===
+
+
+===================== how to create .exe file ===================================
+
+1. PyInstaller local.spec
+2. PyInstaller live.spec
+
+==================== you can also create without the .spec file 
+1. pyinstaller --onefile local_gui.py
+2.pyinstaller --onefile local_gui.py
+
+
+==================== without gui
+1.  python -m PyInstaller --onefile --name agent_live --clean --paths . --paths core --collect-all selenium core\agent\agent_live.py                                                 
+2.  python -m PyInstaller --onefile --name agent_local --clean --paths . --paths core --collect-all selenium core\agent\agent_local.py                                                 
+     
+
+=======================================================================================
