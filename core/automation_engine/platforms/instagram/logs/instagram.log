@@ -1,17 +1,40 @@
-2026-06-02 17:03:33,747 | INFO | No error generated
-2026-06-02 17:09:42,305 | INFO | No error generated
-2026-06-03 11:40:29,602 | INFO | No error generated
-2026-06-03 11:56:40,357 | INFO | No error generated during Instagram comment detection
-2026-06-03 11:57:09,401 | INFO | No error generated during Instagram comment reply
-2026-06-03 11:58:23,022 | INFO | No error generated during Instagram comment detection
-2026-06-03 11:58:47,195 | INFO | No error generated during Instagram comment reply
-2026-06-03 12:01:05,261 | INFO | No error generated during Instagram comment detection
-2026-06-03 14:27:19,623 | INFO | No error generated while posting, posting is successfully done
-2026-06-03 14:46:13,492 | INFO | No error generated during Instagram comment detection
-2026-06-03 14:47:06,374 | INFO | No error generated during Instagram comment detection
-2026-06-03 14:47:34,065 | INFO | No error generated during Instagram comment reply
-2026-06-03 14:48:09,804 | INFO | No error generated during Instagram comment detection
-2026-06-03 14:48:36,003 | INFO | No error generated during Instagram comment reply
-2026-06-03 15:06:10,180 | INFO | No error generated during Instagram comment detection
-2026-06-03 15:07:15,961 | INFO | No error generated during Instagram comment detection
-2026-06-03 15:07:41,234 | INFO | No error generated during Instagram comment reply
+2026-06-10 10:17:13,898 | ERROR | Instagram post automation failed
+Traceback (most recent call last):
+  File "D:\blockchain_internshipe\AutoSocial_AI-main GUI\AutoSocial_AI-main\AutoSocial_AI-main\core\automation_engine\platforms\instagram\post.py", line 277, in post_to_instagram
+    caption_box.click()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\blockchain_internshipe\AutoSocial_AI-main GUI\AutoSocial_AI-main\AutoSocial_AI-main\venv\Lib\site-packages\selenium\webdriver\remote\webelement.py", line 114, in click
+    self._execute(Command.CLICK_ELEMENT)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\blockchain_internshipe\AutoSocial_AI-main GUI\AutoSocial_AI-main\AutoSocial_AI-main\venv\Lib\site-packages\selenium\webdriver\remote\webelement.py", line 508, in _execute
+    return self._parent.execute(command, params)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\blockchain_internshipe\AutoSocial_AI-main GUI\AutoSocial_AI-main\AutoSocial_AI-main\venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 450, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\blockchain_internshipe\AutoSocial_AI-main GUI\AutoSocial_AI-main\AutoSocial_AI-main\venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.ElementNotInteractableException: Message: element not interactable
+  (Session info: chrome=148.0.7778.217); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementnotinteractableexception
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff7277b7de5+14895]
+	chromedriver!GetHandleVerifier [0x7ff7277b7e50+14900]
+	chromedriver!(No symbol) [0x7ff72751d396]
+	chromedriver!(No symbol) [0x7ff727578dc4]
+	chromedriver!(No symbol) [0x7ff72756bce6]
+	chromedriver!(No symbol) [0x7ff7275a005a]
+	chromedriver!(No symbol) [0x7ff72756b566]
+	chromedriver!(No symbol) [0x7ff7275c486f]
+	chromedriver!(No symbol) [0x7ff727569df8]
+	chromedriver!(No symbol) [0x7ff72756ace3]
+	chromedriver!GetHandleVerifier [0x7ff727accc49+3296f9]
+	chromedriver!GetHandleVerifier [0x7ff727ac7375+323e25]
+	chromedriver!GetHandleVerifier [0x7ff727aebc82+348732]
+	chromedriver!GetHandleVerifier [0x7ff7277d6045+32af5]
+	chromedriver!GetHandleVerifier [0x7ff7277decec+3b79c]
+	chromedriver!GetHandleVerifier [0x7ff7277c1bc4+1e674]
+	chromedriver!GetHandleVerifier [0x7ff7277c1d54+1e804]
+	chromedriver!GetHandleVerifier [0x7ff7277a60e7+2b97]
+	KERNEL32!BaseThreadInitThunk [0x7ffa7f38e957+17]
+	ntdll!RtlUserThreadStart [0x7ffa7fe0427c+2c]
+

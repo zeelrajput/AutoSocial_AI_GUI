@@ -14,16 +14,6 @@ else:
 
 sys.path.insert(0, str(BASE_DIR))
 
-# Django settings
-os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE",
-    "config.settings"
-)
-
-import django
-django.setup()
-
-# Import AFTER setup
 from core.agent.agent import main
 
 LIVE_BASE_URL = "https://agents.zettalgor.com"

@@ -25,26 +25,53 @@ def debug_log(message):
         sys.__stdout__.flush()
 
 
-BASE_DIR = Path(__file__).resolve().parents[3]
-_logger_cache = {}
+def get_base_dir():
+    """
+    Support both:
+    - python local_gui.py
+    - local_gui.exe (PyInstaller)
+    """
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+
+    return Path(__file__).resolve().parents[3]
+
+
+BASE_DIR = get_base_dir()
 
 
 def get_log_dir(platform):
     platform = platform.lower().strip()
-    return BASE_DIR / "core" / "automation_engine" / "platforms" / platform / "logs"
+
+    return (
+        BASE_DIR
+        / "core"
+        / "automation_engine"
+        / "platforms"
+        / platform
+        / "logs"
+    )
 
 
 def cleanup_old_logs(log_dir, days=2):
+    """
+    Delete log files older than X days.
+    """
     cutoff = datetime.now() - timedelta(days=days)
 
     for log_file in log_dir.glob("*.log"):
         try:
-            modified_time = datetime.fromtimestamp(log_file.stat().st_mtime)
+            modified_time = datetime.fromtimestamp(
+                log_file.stat().st_mtime
+            )
 
             if modified_time < cutoff:
                 log_file.unlink()
-        except Exception:
-            pass
+                clean_log(f"Deleted old log: {log_file.name}")
+
+        except Exception as e:
+            clean_log(f"Log cleanup failed: {e}")
+
 
 
 def get_platform_logger(platform):
@@ -53,29 +80,32 @@ def get_platform_logger(platform):
     log_dir = get_log_dir(platform)
     log_dir.mkdir(parents=True, exist_ok=True)
 
+    # Remove logs older than 2 days
     cleanup_old_logs(log_dir, days=2)
 
     log_path = log_dir / f"{platform}.log"
-
-    cache_key = f"{platform}:{log_path}"
-
-    if cache_key in _logger_cache:
-        return _logger_cache[cache_key]
 
     logger = logging.getLogger(f"autosocial.{platform}")
     logger.setLevel(logging.INFO)
     logger.propagate = False
 
-    if not logger.handlers:
-        handler = logging.FileHandler(log_path, encoding="utf-8")
-        handler.setLevel(logging.INFO)
+    # Remove old handlers
+    for handler in logger.handlers[:]:
+        handler.close()
+        logger.removeHandler(handler)
 
-        formatter = logging.Formatter(
-            "%(asctime)s | %(levelname)s | %(message)s"
-        )
-        handler.setFormatter(formatter)
+    file_handler = logging.FileHandler(
+        log_path,
+        mode="a",
+        encoding="utf-8"
+    )
 
-        logger.addHandler(handler)
+    formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s"
+    )
 
-    _logger_cache[cache_key] = logger
+    file_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+
     return logger

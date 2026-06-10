@@ -80,15 +80,15 @@ CONTENT_PLAN_MIN_DURATION_DAYS = 1
 CONTENT_PLAN_SCRAPE_TIMEOUT = 10
 CONTENT_PLAN_IMAGE_CONCURRENCY = 3
 
-CELERY_BROKER_URL = "redis://127.0.0.1:6379/8"
-CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/9"
+# CELERY_BROKER_URL = "redis://127.0.0.1:6379/8"
+# CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/9"
 # =======
 # CELERY_BROKER_URL = "redis://127.0.0.1:6379/8"
 # CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/9"
 # >>>>>>> Stashed changes
 
-# CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-# CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
 
 CELERY_TIMEZONE = "Asia/Kolkata"
 CELERY_ENABLE_UTC = False
@@ -123,9 +123,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# SITE_BASE_URL = "http://127.0.0.1:8000"
+SITE_BASE_URL = "http://127.0.0.1:8000"
 
-SITE_BASE_URL = "https://agents.zettalgor.com"
+# SITE_BASE_URL = "https://agents.zettalgor.com"
 
 CORS_ALLOW_ALL_ORIGINS = True
 
@@ -192,23 +192,23 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'zetta_social',
-        'USER': 'postgres',
-        'PASSWORD': 'admin',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
-}
-
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'zetta_social',
+#         'USER': 'postgres',
+#         'PASSWORD': 'admin',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
 #     }
 # }
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
 
 
 # Password validation
